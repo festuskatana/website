@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>About</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+</head>
+<body>
+<h1>About GreenLeaf Registration</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+
+</nav>
+<form id="volunteerForm">
+<fieldset>
+<legend>Volunteer Details</legend>
+<label for="name">Name: <label> <br>
+<input type="text" id="name" placeholder="Enter Name">  <br>
+<label for="email">Email: <label> <br>
+<input type="text" id="email" placeholder="example@gmail.com">   <br>
+
+<label for="role">Role Interest: <label> <br>
+<select id="role">
+<option value="">Select Role</option>
+<option>Gardening</option>
+<option>Event Planning</option>
+<option>Community Outreach</option>
+</select>
+<br>
+
+<input type="checkbox" id="consent">I agree to the terms and conditions.
+<br><br>
+
+<button type="submit">Submit</button>
+
+<p id="error"></p> 
+
+</fieldset>
+
+</form>
+
+<script>
+$("#volunteerForm").submit(function(e) {
+
+e.preventDefault();
+
+let name = $("#name").val();
+let email = $("#email").val();
+let role= $("#role").val();
+let consent = $("#consent").is("checked");
+
+if (name=="" || email=="" || role=="" ||!consent) {
+$("#eror").text("Please fill all fields and give consent");
+} else {
+$("#error").css("color","green").text("Registration successfully!");
+}
+
+});
+
+</script>
+
+</body>

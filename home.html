@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>CampusConnect</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+
+<body>
+<header>
+<div class="site-header">
+<h2 id="site-header">Campus Connection Portal</h2>
+<img src="#" alt="campus-logo">
+</div>
+</header>
+
+<nav>
+<a href="home.html">Home</a>
+<a href="events.html">Events</a>
+<a href="register.html">Register</a>
+</nav>
+
+<section class="banner">
+<h2>Welcome to Campus Connect</h2>
+<p>Discover and register for exciting campus events</p>
+</section>
+
+<div class="slideshow">
+<img class="slide" src="banner.jpg">
+<img class="slide" src="cultural.jpg">
+<img class="slide" src="sports.jpg">
+</div>
+
+<footer>
+<p> &copy 2026 Campus Connect</p>
+<div class="social">
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">Twitter</a>
+</div>
+
+</footer>
+
+<script>
+let sideIndex = 0;
+function showSlides() {
+let slides = document.getElementByClassName("slide");
+
+for(let i=0;i<slides.length; i++;) {
+slides[i].style.display = none;
+}
+
+slideIndex++;
+
+if (slideIndex>slides.length) {
+slideIndex=1;
+}
+
+slides[slideIndex-1].style.display="block"
+setTimeout(showsides,3000);
+}
+
+window.onload=showSlides
+
+</script>
+
+
+</body>
+</html>

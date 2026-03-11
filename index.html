@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Campus Connect</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    
+</style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="site-header">
+            <div class="logo-area">
+                <img src="#" alt="Campus logo">
+                <div class="college-name">Campus Connect</div>
+            </div>
+        </header>
+
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="#home" id="nav-home">Home</a></li>
+                <li><a href="#events" id="nav-events">Events</a></li>
+                <li><a href="#register" id="nav-register">Register</a></li>
+            </ul>
+        </nav>
+
+        <main id="main-content">
+            <section id="home-page">
+                <div class="hero-banner">
+                    <h1 style="font-size: 2.5rem;">Welcome to Campus Connect</h1>
+                    <p style="font-size: 1.3rem; max-width: 700px;">Discover events, connect with peers and register in one place</p>
+                </div>
+
+                <div class="slideshow-container" id="slideshow">
+                    <img src="#" alt="slide-1" class="slide-img" id="slideImage"> 
+                </div>
+                <p style="text-align: center; color: var(--primary);">Exciting campus moments</p>
+            </section>
+
+            <section id="events-page" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 0.5rem;">Upcoming events</h2>
+                <div class="events-grid" id="eventsGrid">
+
+                    <div class="event-card">
+                        <img src="#" alt="sports">
+                        <div class="event-content">
+                            <div class="event-title">Sports Day</div>
+                            <div class="event-date">15 April 2026</div>
+                            <div class="event-desc">Football, Volleyball & track events. Open to all</div>
+                            <button class="btn-show show-more-btn">Show more</button>
+                        </div>
+                        <div class="extra-details">
+                            <p>Main stadium 9AM-5PM<br>prizes & certificates. Sign up by 10 April</p>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <img src="#" alt="sports">
+                        <div class="event-content">
+                            <div class="event-title">Sports Day</div>
+                            <div class="event-date">15 April 2026</div>
+                            <div class="event-desc">Football, Volleyball & track events. Open to all</div>
+                            <button class="btn-show show-more-btn">Show more</button>
+                        </div>
+                        <div class="extra-details">
+                            <p>Main stadium 9AM-5PM<br>prizes & certificates. Sign up by 10 April</p>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <img src="#" alt="election">
+                        <div class="event-content">
+                            <div class="event-title">Students election</div>
+                            <div class="event-date">10 May 2026</div>
+                            <div class="event-desc">Cast your vote for the new student council</div>
+                            <button class="btn-show show-more-btn">Show more</button>
+                        </div>
+                        <div class="extra-details">
+                            <p>8.30AM - 4pm online & offlne<br>Candidate speeches on 8 May</p>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <img src="#" alt="tree-planting">
+                        <div class="event-content">
+                            <div class="event-title">Tree planting day</div>
+                            <div class="event-date">5 August 2026</div>
+                            <div class="event-desc">Plant native trees around campus. Go green!</div>
+                            <button class="btn-show show-more-btn">Show more</button>
+                        </div>
+                        <div class="extra-details">
+                            <p>Main stadium 9AM-5PM<br>prizes & certificates. Sign up by 10 April</p>
+                        </div>
+                    </div>
+                   <div class="extra-details">
+                    <p>CS lab 9 - 2PM-5PM <br>Bring your laptop, limited seats.</p>
+                   </div> 
+
+                </div>
+            </section>
+
+            <section id="register-page" style="display: none;">
+                <h2 style="color: var(--primary); margin-bottom: 0;">event registration</h2>
+                <div class="reg-form">
+                    <form id="registrationForm" novalidate>
+                        <div class="form-group">
+                            <label>Student admission number*</label>
+                            <input type="text" id="admission" placeholder="CSC6/001/24">
+                            <div class="error-msg" id="errorAdmission">admission number required</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Full Name*</label>
+                            <input type="text" id="fullname" placeholder="Festus Katana">
+                            <div class="error-msg" id="errorName">name is required</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Event selection</label>
+                            <select id="eventSelect">
+                                <option value="sports">Sports day</option>
+                                <option value="election">Student election</option>
+                                <option value="tree">Tree planting day</option>
+                                <option value="tech">Tech workshop</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email address*</label>
+                            <input type="email" id="email" placeholder="FestusKatana@gmail.com">
+                            <div class="error-msg" id="errorEmail">valid email required</div>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">Register</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-copy">&copy; 2026 Campus Connect. All rights reserved.</div>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Facebok"><i class="fab fa-facebook"></i></a>
+        </footer>
+    </div>
+
+    <script>
+
+        let slideIndex= 0;
+        const slides = [
+
+        ];
+
+        function changeSlide() {
+            const imgEl = document.getElementById("slideImage");
+            if (imgEl) {
+                slideIndex = (slideIndex + 1) % slides.length;
+                imgEl.src = slides[slideIndex];
+            }
+        }
+        if (document.getElementById(slideImage)) {
+            setInterval(changeSlide,2500);
+        }
+
+        const homePage = document.getElementById("home-page");
+        const eventsPage = document.getElementById("events-page");
+        const registerPage = document.getElementById("register-page");
+
+        function showPage(page) {
+            homePage.style.display = none;
+            eventsPage.style.display = none;
+            registerPage.style.display = none;
+            if(page == 'home')homePage.style.display = block;
+            if(page == 'events')eventsPage.style.display = block;
+            if(page == 'register')registerPage.style.display = block;
+        }
+
+        document.getElementById("nav-home").addEventListener(click, (e)=> {e.preventDefault(); showPage('home')});
+        document.getElementById("nav-events").addEventListener(click, (e)=> {e.preventDefault(); showPage('events')});
+        document.getElementById("nav-register").addEventListener(click, (e)=> {e.preventDefault(); showPage('register')});
+
+        showPage("home");
+
+        $(document).ready(function() {
+            $(".show-more-btn").on('click', function() {
+                $(this).closest('.event-card').find('.extra-details').slideToggle(300);
+
+                const btn= $(this);
+                if (btn.text()==='Show More') {
+                    btn.text('Show less');
+                }
+            });
+        });
+
+        document.getElementById("registrationForm").addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+
+            const admission = document.getElementById("admission").value.trim();
+            const name = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+
+            if(admission ==='') {
+                document.getElementById("errorAdmission").style.display = block;
+                isValid = false;
+            }
+            if(name ==='') {
+                document.getElementById("errorName").style.display = block;
+                isValid = false;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\[^\s@]+$/;
+            if(email ==='') {
+                document.getElementById("errorEmail").style.display = block;
+                isValid = false;
+            }
+
+            if(isValid) {
+                alert("registration validated");
+            }
+
+        });
+
+    </script>
+
+    </body>
+</html>
